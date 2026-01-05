@@ -28,13 +28,13 @@ const App: React.FC = () => {
   };
 
   const tabs = [
-    { id: 'painel', label: 'Painel Macro' },
-    { id: 'projetos', label: 'Projetos' },
-    { id: 'okrs', label: 'OKRs' },
-    { id: 'swot', label: 'Matriz SWOT' },
-    { id: 'territorio', label: 'Território Vivo' },
-    { id: 'governanca', label: 'Governança' },
-    { id: 'kanban', label: 'Kanban Secretarias' },
+    { id: 'painel', label: 'Painel Macro', color: 'bg-blue-600', borderColor: 'border-blue-600' },
+    { id: 'projetos', label: 'Projetos', color: 'bg-slate-800', borderColor: 'border-slate-800' },
+    { id: 'okrs', label: 'OKRs', color: 'bg-emerald-600', borderColor: 'border-emerald-600' },
+    { id: 'swot', label: 'Matriz SWOT', color: 'bg-amber-600', borderColor: 'border-amber-600' },
+    { id: 'territorio', label: 'Território Vivo', color: 'bg-indigo-600', borderColor: 'border-indigo-600' },
+    { id: 'governanca', label: 'Governança', color: 'bg-slate-900', borderColor: 'border-slate-900' },
+    { id: 'kanban', label: 'Kanban Secretarias', color: 'bg-sky-600', borderColor: 'border-sky-600' },
   ];
 
   return (
@@ -49,10 +49,10 @@ const App: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 rounded-t-lg transition-colors ${
+              className={`px-5 py-2.5 rounded-t-xl transition-all duration-300 text-xs font-black uppercase tracking-widest ${
                 activeTab === tab.id 
-                  ? 'bg-blue-600 text-white font-semibold' 
-                  : 'bg-white text-slate-600 hover:bg-slate-100'
+                  ? `${tab.color} text-white shadow-lg -translate-y-1` 
+                  : 'bg-white text-slate-500 hover:bg-slate-50 border border-slate-100 border-b-0'
               }`}
             >
               {tab.label}
@@ -60,7 +60,9 @@ const App: React.FC = () => {
           ))}
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px] p-6">
+        <div className={`bg-white rounded-xl shadow-sm border-t-4 transition-all duration-500 min-h-[500px] p-6 ${
+          tabs.find(t => t.id === activeTab)?.borderColor || 'border-slate-200'
+        }`}>
           {renderModule()}
         </div>
       </main>
