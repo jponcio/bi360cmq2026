@@ -10,6 +10,8 @@ import SwotModule from './modules/SwotModule';
 import TerritoryModule from './modules/TerritoryModule';
 import GovernanceModule from './modules/GovernanceModule';
 import KanbanModule from './modules/KanbanModule';
+import HRModule from './modules/HRModule';
+import HealthModule from './modules/HealthModule';
 
 const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('painel');
@@ -23,6 +25,8 @@ const App: React.FC = () => {
       case 'territorio': return <TerritoryModule />;
       case 'governanca': return <GovernanceModule />;
       case 'kanban': return <KanbanModule />;
+      case 'rh': return <HRModule />;
+      case 'saude': return <HealthModule />;
       default: return <MacroPanel />;
     }
   };
@@ -35,6 +39,8 @@ const App: React.FC = () => {
     { id: 'territorio', label: 'Território Vivo', color: 'bg-indigo-600', borderColor: 'border-indigo-600' },
     { id: 'governanca', label: 'Governança', color: 'bg-slate-900', borderColor: 'border-slate-900' },
     { id: 'kanban', label: 'Kanban Secretarias', color: 'bg-sky-600', borderColor: 'border-sky-600' },
+    { id: 'rh', label: 'Gestão de RH', color: 'bg-emerald-600', borderColor: 'border-emerald-600' },
+    { id: 'saude', label: 'Saúde Pública', color: 'bg-sky-500', borderColor: 'border-sky-500' },
   ];
 
   return (

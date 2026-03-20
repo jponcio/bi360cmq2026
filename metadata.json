@@ -1,5 +1,5 @@
 {
-  "name": "BI 360° Camaquã",
+  "name": "MVP_BI 360° Camaquã",
   "description": "Sistema de Inteligência Pública para a Prefeitura de Camaquã. Single Source of Truth para gestão estratégica e governança.",
   "requestFramePermissions": [
     "geolocation"
