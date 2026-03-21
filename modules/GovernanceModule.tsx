@@ -1,5 +1,7 @@
 
 import React, { useState } from 'react';
+import GovernanceProjectsEdicts from './GovernanceProjectsEdicts';
+import GovernanceAIEditais from './GovernanceAIEditais';
 
 type MeetingType = 'Secretariado' | 'Estratégica' | 'Crise';
 type Status = 'Em andamento' | 'Concluído' | 'Atrasado' | 'Cancelado';
@@ -60,6 +62,7 @@ const GovernanceModule: React.FC = () => {
   ]);
 
   const [showArchivedLearnings, setShowArchivedLearnings] = useState(false);
+  const [activeSubTab, setActiveSubTab] = useState<'ritos' | 'editais' | 'ia'>('ritos');
 
   const addMeeting = () => {
     const newMeeting: Meeting = {
@@ -102,8 +105,48 @@ const GovernanceModule: React.FC = () => {
 
   return (
     <div className="space-y-10 animate-in fade-in duration-500 pb-20">
-      {/* Header do Módulo */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-6">
+      {/* Sub-navegação do Módulo */}
+      <div className="flex gap-4 border-b border-slate-100 pb-4">
+        <button 
+          onClick={() => setActiveSubTab('ritos')}
+          className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+            activeSubTab === 'ritos' 
+              ? 'bg-slate-900 text-white shadow-md' 
+              : 'bg-slate-50 text-slate-400 hover:bg-slate-100'
+          }`}
+        >
+          Ritos & Escola de Governo
+        </button>
+        <button 
+          onClick={() => setActiveSubTab('editais')}
+          className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+            activeSubTab === 'editais' 
+              ? 'bg-blue-600 text-white shadow-md' 
+              : 'bg-slate-50 text-slate-400 hover:bg-slate-100'
+          }`}
+        >
+          📊 Projetos & Editais
+        </button>
+        <button 
+          onClick={() => setActiveSubTab('ia')}
+          className={`px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+            activeSubTab === 'ia' 
+              ? 'bg-indigo-600 text-white shadow-md' 
+              : 'bg-slate-50 text-slate-400 hover:bg-slate-100'
+          }`}
+        >
+          🤖 IA de Editais
+        </button>
+      </div>
+
+      {activeSubTab === 'editais' ? (
+        <GovernanceProjectsEdicts />
+      ) : activeSubTab === 'ia' ? (
+        <GovernanceAIEditais />
+      ) : (
+        <>
+          {/* Header do Módulo */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-6">
         <div>
           <h2 className="text-2xl font-black uppercase tracking-tight text-slate-800 flex items-center gap-3">
             <span className="bg-slate-900 text-white p-1 rounded">GVR</span> 
@@ -387,12 +430,14 @@ const GovernanceModule: React.FC = () => {
         )}
       </div>
 
-      {/* Roda-pé educativo do módulo */}
-      <div className="flex items-center justify-center py-10 opacity-30">
-         <div className="h-px bg-slate-200 flex-grow max-w-[100px]"></div>
-         <span className="px-6 text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">BI 360° Inteligência Governamental</span>
-         <div className="h-px bg-slate-200 flex-grow max-w-[100px]"></div>
-      </div>
+          {/* Roda-pé educativo do módulo */}
+          <div className="flex items-center justify-center py-10 opacity-30">
+             <div className="h-px bg-slate-200 flex-grow max-w-[100px]"></div>
+             <span className="px-6 text-[9px] font-black uppercase tracking-[0.3em] text-slate-400">BI 360° Inteligência Governamental</span>
+             <div className="h-px bg-slate-200 flex-grow max-w-[100px]"></div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
